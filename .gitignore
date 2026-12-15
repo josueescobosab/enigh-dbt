@@ -208,3 +208,4 @@ _site/
 target/
 dbt_packages/
 logs/
+.user.yml
