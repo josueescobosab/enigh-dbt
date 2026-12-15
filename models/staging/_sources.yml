@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: enigh
+    description: "Microdatos de la ENIGH 2024 (INEGI), descargados como CSV."
+    config:
+      external_location: "read_csv('data/raw/{name}.csv', all_varchar = true)"
+    tables:
+      - name: concentradohogar
+        description: "Una fila por hogar: ingresos y gastos resumidos."
+      - name: viviendas
+        description: "Una fila por vivienda: materiales, servicios y equipamiento."
+      - name: poblacion
+        description: "Una fila por persona: características sociodemográficas."
