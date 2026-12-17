@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: int_personas_agregadas_por_hogar
+    description: "Resumen de las personas de cada hogar. Una fila por hogar."
+    columns:
+      - name: id_hogar
+        description: "Llave del hogar."
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_enigh__hogares')
+                field: id_hogar
+
+  - name: int_hogares_enriquecidos
+    description: "Hogares unidos con su vivienda y el resumen de sus personas, con indicadores de ingreso per cápita, pobreza por ingresos (líneas de CONEVAL, agosto 2024) y hacinamiento (más de 2.5 personas por cuarto, total de cuartos). Una fila por hogar."
+    columns:
+      - name: id_hogar
+        description: "Llave única del hogar."
+        data_tests:
+          - unique
+          - not_null
+      - name: residentes
+        description: "Residentes de la vivienda. Si es NULL, el hogar no encontró su vivienda en el join."
+        data_tests:
+          - not_null
+      - name: ambito
+        description: "rural si la localidad tiene menos de 2,500 habitantes (tam_localidad = 4); urbano en otro caso."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["rural", "urbano"]
+      - name: pobre_ingresos
+        description: "1 si el ingreso corriente mensual per cápita está por debajo de la línea de pobreza de su ámbito."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false
+      - name: hacinamiento
+        description: "1 si hay más de 2.5 personas por cuarto en la vivienda."
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
+                quote: false
