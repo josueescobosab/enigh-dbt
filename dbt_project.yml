@@ -16,3 +16,8 @@ models:
       +materialized: view
     marts:
       +materialized: table
+
+vars:
+  lpi_rural: 3296.89
+  lpi_urbano: 4564.96
+  umbral_hacinamiento: 2.5
