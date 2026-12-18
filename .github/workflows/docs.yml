@@ -1,0 +1,60 @@
+name: Docs
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  construir-docs:
+    runs-on: ubuntu-latest
+
+    env:
+      DB: ${{ github.workspace }}/data/db/enigh.duckdb
+
+    steps:
+      - name: Descargar el código del repo
+        uses: actions/checkout@v5
+
+      - name: Instalar uv
+        uses: astral-sh/setup-uv@v7
+
+      - name: Instalar dependencias
+        run: uv sync --locked
+
+      - name: Descargar los datos de la ENIGH 2024
+        run: bash pipelines/t01_download_data.sh
+
+      - name: Construir el proyecto con dbt
+        run: uv run dbt build
+
+      - name: Generar la documentación como un solo archivo HTML
+        run: |
+          uv run dbt docs generate --static
+          mkdir -p sitio
+          cp target/static_index.html sitio/index.html
+
+      - name: Subir el sitio
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: sitio
+
+  publicar:
+    needs: construir-docs
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: despliegue
+        uses: actions/deploy-pages@v4
