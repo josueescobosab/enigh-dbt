@@ -4,7 +4,7 @@ set -e
 BASE="https://www.inegi.org.mx/contenidos/programas/enigh/nc/2024/microdatos"
 TABLAS="concentradohogar viviendas poblacion"
 
-mkdir -p data/raw
+mkdir -p data/raw data/db
 
 for tabla in $TABLAS; do
     echo "Descargando $tabla..."
