@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  dbt-build:
+    runs-on: ubuntu-latest
+
+    env:
+      DB: ${{ github.workspace }}/data/db/enigh.duckdb
+
+    steps:
+      - name: Descargar el código del repo
+        uses: actions/checkout@v5
+
+      - name: Instalar uv
+        uses: astral-sh/setup-uv@v7
+
+      - name: Instalar dependencias
+        run: uv sync --locked
+
+      - name: Descargar los datos de la ENIGH 2024
+        run: bash pipelines/t01_download_data.sh
+
+      - name: Construir y probar el proyecto con dbt
+        run: uv run dbt build
