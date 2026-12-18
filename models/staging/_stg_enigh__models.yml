@@ -18,7 +18,7 @@ models:
         data_tests:
           - accepted_values:
               arguments:
-                values: [1, 2, 3, 4]
+                values: [1, 2, 3]
                 quote: false
   - name: stg_enigh__viviendas
     description: "Viviendas de la ENIGH 2024, con columnas renombradas y tipadas. Una fila por vivienda. El valor '&' (no especificado) se convierte a NULL."
