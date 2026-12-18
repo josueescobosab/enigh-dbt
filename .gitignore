@@ -209,3 +209,6 @@ target/
 dbt_packages/
 logs/
 .user.yml
+
+# Excepcion: los seeds de dbt si se versionan
+!seeds/*.csv

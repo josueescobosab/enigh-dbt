@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: mart_pobreza_por_entidad
+    description: "Pobreza por ingresos y hacinamiento por entidad federativa, con ranking y participación nacional. Cifras expandidas con el factor de expansión. Una fila por entidad."
+    columns:
+      - name: entidad
+        description: "Código INEGI de la entidad (01 a 32)."
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('entidades')
+                field: entidad
+      - name: nombre_entidad
+        data_tests:
+          - not_null
+      - name: ranking_pobreza
+        description: "Lugar de la entidad por % de hogares en pobreza por ingresos (1 = mayor pobreza)."
+      - name: pct_del_total_nacional
+        description: "Porcentaje de los hogares pobres del país que vive en la entidad."
+
+  - name: mart_ingreso_por_decil
+    description: "Hogares por decil de ingreso corriente mensual per cápita, calculados con suma acumulada del factor de expansión. Nota: INEGI publica deciles por ingreso total del hogar, por lo que estas cifras no son directamente comparables con las oficiales. Una fila por decil."
+    columns:
+      - name: decil
+        description: "1 = 10% de hogares con menor ingreso per cápita; 10 = 10% con mayor ingreso."
+        data_tests:
+          - unique
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+                quote: false
+      - name: pct_ingreso_nacional
+        description: "Porcentaje del ingreso corriente total del país que recibe el decil."
