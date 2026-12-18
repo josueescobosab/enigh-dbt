@@ -1,6 +1,7 @@
 # Modelado de datos de la ENIGH 2024 con dbt y DuckDB
 
 ![CI](https://github.com/josueescobosab/enigh-dbt/actions/workflows/ci.yml/badge.svg?event=pull_request) 
+📖 **[Documentación del proyecto (dbt docs)](https://josueescobosab.github.io/enigh-dbt/)**: modelos, columnas, tests y linaje.
 
 Proyecto de analytics engineering que transforma los microdatos de la Encuesta Nacional de Ingresos y Gastos de los Hogares (ENIGH) 2024 del INEGI en tablas limpias, probadas y documentadas, usando **dbt** sobre **DuckDB**.
 
@@ -74,7 +75,6 @@ uv run dbt docs serve --port 8080     # la abre en http://localhost:8080
 
 ## Siguientes pasos
 
-- Publicar la documentación de dbt en GitHub Pages.
 - Ejecutar el mismo proyecto en un data warehouse en la nube.
 
 ## Autor
