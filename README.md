@@ -55,6 +55,8 @@ Tres fuentes (concentradohogar, viviendas y poblacion) pasan por tres capas:
 
 ## Cómo reproducirlo
 
+### Con uv
+
 Requisitos: [uv](https://docs.astral.sh/uv/), [direnv](https://direnv.net/), `curl` y `unzip`.
 
 ```bash
@@ -66,6 +68,17 @@ bash pipelines/t01_download_data.sh   # descarga las 3 tablas de la ENIGH 2024
 uv run dbt build                      # construye y prueba todo el proyecto
 uv run dbt docs generate              # genera la documentación
 uv run dbt docs serve --port 8080     # la abre en http://localhost:8080
+```
+
+### Con Docker
+
+Sin instalar Python, uv ni dbt; solo [Docker](https://www.docker.com/):
+
+```bash
+git clone https://github.com/josueescobosab/enigh-dbt.git
+cd enigh-dbt
+docker build -t enigh-dbt .
+docker run --rm enigh-dbt
 ```
 
 ## Limitaciones
